@@ -4,18 +4,17 @@ Everyone waits their turn, exactly once :)
 
 ## What?
 
-`fila` is a Kafka-compatible message broker in C++20, using only the
-standard library and raw Linux system calls. It speaks the Kafka wire
-protocol, so existing producers, consumers and tools connect to it unchanged.
-It has topics, partitions, replication, consumer groups, retention and log
-compaction.
+`fila` is a Kafka-compatible message broker in C++20, using only the standard
+library and raw Linux system calls. It speaks the Kafka wire protocol, so
+existing producers, consumers and tools connect to it unchanged. It has topics,
+partitions, replication, consumer groups, retention and log compaction.
 
 ## Why?
 
 Kafka is the backbone of event streaming, and its guarantees are subtle:
 exactly-once delivery depends on several components agreeing under failure.
-`fila` rebuilds those guarantees and lets Kafka's own clients and an
-outside checker decide whether they hold.
+`fila` rebuilds those guarantees and lets Kafka's own clients and an outside
+checker decide whether they hold.
 
 ## Hardcore feature
 
@@ -37,8 +36,8 @@ Consensus and transactions:
   transactional APIs, work against `fila` unchanged.
 - Kafka's command-line tools (topics, console producer and consumer, consumer
   groups) work against it.
-- Transactional histories under crashes, partitions and clock skew pass the
-  Elle checker with no lost, duplicated or aborted-but-visible messages.
+- Transactional histories under crashes, partitions and clock skew pass the Elle
+  checker with no lost, duplicated or aborted-but-visible messages.
 - On the same hardware, `fila`'s throughput and latency are published side by
   side with Apache Kafka's.
 
